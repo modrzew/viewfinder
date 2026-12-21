@@ -44,7 +44,22 @@ export const EF_S_18_55_STM: Lens = {
   estimated: ['maxAperture', 'minAperture', 'roundness', 'vignetteCornerEv'],
 };
 
-export const LENSES: Lens[] = [EF_50_18_STM, EF_S_18_55_STM];
+export const EF_S_24_28_STM: Lens = {
+  id: 'ef-s-24-2.8-stm',
+  name: 'EF-S 24mm f/2.8 STM',
+  mount: 'EF-S',
+  focalMm: { min: 24, max: 24 },
+  maxAperture: [{ fromFocalMm: 24, fNumber: 2.8 }],
+  minAperture: [{ fromFocalMm: 24, fNumber: 22 }],
+  closestFocusM: 0.16,
+  blades: 7,
+  roundness: { wideOpen: 1, stoppedDown: 0.1, stopsToStoppedDown: 2 },
+  vignetteCornerEv: [{ focalMm: 24, ev: 0.8 }],
+  info: { maxMagnification: '0.27×', construction: '6 elements / 5 groups', filterMm: 52, weightG: 125 },
+  estimated: ['roundness', 'vignetteCornerEv'],
+};
+
+export const LENSES: Lens[] = [EF_50_18_STM, EF_S_18_55_STM, EF_S_24_28_STM];
 
 export function canMount(body: CameraBody, lens: Lens): boolean {
   return body.acceptsMounts.includes(lens.mount);
