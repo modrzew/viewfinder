@@ -9,7 +9,7 @@ A static web app, deployed on Vercel. It renders a photorealistic 3D outdoor sce
 - the lens's field of view at the chosen focal length,
 - the depth of field and bokeh that come from the chosen aperture and focus distance.
 
-The MVP has one camera body (Canon EOS 90D), two lenses (Canon EF 50mm f/1.8 STM and Canon EF-S 18-55mm f/4-5.6 IS STM) and one scene.
+The MVP has one camera body (Canon EOS 90D), three lenses (Canon EF 50mm f/1.8 STM, Canon EF-S 18-55mm f/4-5.6 IS STM and Canon EF-S 24mm f/2.8 STM) and one scene.
 
 ## 2. Decisions already made
 
@@ -178,18 +178,18 @@ export interface Lens {
 
 ### 7.3 Lenses
 
-| | EF 50mm f/1.8 STM | EF-S 18-55mm f/4-5.6 IS STM |
-|---|---|---|
-| Mount | EF | EF-S |
-| Focal length | 50 mm | 18–55 mm |
-| Widest aperture | f/1.8 | f/4 (18 mm) – f/5.6 (55 mm) |
-| Smallest aperture | f/22 | f/22 (18 mm) – f/32 (55 mm) |
-| Closest focus | 0.35 m | 0.25 m |
-| Max magnification | 0.21× | 0.25× (at 55 mm) |
-| Blades | 7, circular | 7, circular |
-| Construction | 6 elements / 5 groups | 12 elements / 10 groups |
-| Filter / weight | 49 mm / 160 g | 58 mm / 215 g |
-| Published angle of view (H / V / D) | — | 64°30′ / 45°30′ / 74°20′ at 18 mm; 23°20′ / 15°40′ / 27°50′ at 55 mm |
+| | EF 50mm f/1.8 STM | EF-S 18-55mm f/4-5.6 IS STM | EF-S 24mm f/2.8 STM |
+|---|---|---|---|
+| Mount | EF | EF-S | EF-S |
+| Focal length | 50 mm | 18–55 mm | 24 mm |
+| Widest aperture | f/1.8 | f/4 (18 mm) – f/5.6 (55 mm) | f/2.8 |
+| Smallest aperture | f/22 | f/22 (18 mm) – f/32 (55 mm) | f/22 |
+| Closest focus | 0.35 m | 0.25 m | 0.16 m |
+| Max magnification | 0.21× | 0.25× (at 55 mm) | 0.27× |
+| Blades | 7, circular | 7, circular | 7, circular |
+| Construction | 6 elements / 5 groups | 12 elements / 10 groups | 6 elements / 5 groups |
+| Filter / weight | 49 mm / 160 g | 58 mm / 215 g | 52 mm / 125 g |
+| Published angle of view (H / V / D) | — | 64°30′ / 45°30′ / 74°20′ at 18 mm; 23°20′ / 15°40′ / 27°50′ at 55 mm | — |
 
 **Aperture by focal length for the 18-55 (estimated).** Canon publishes only the endpoints. The breakpoints below are where a power law N ∝ f^0.311 between the published endpoints crosses each third-stop midpoint. If someone has the lens, replace them with measured values: set Av mode at the widest aperture, zoom slowly, and note where the f-number changes.
 
@@ -201,10 +201,11 @@ export interface Lens {
 | 46–55 mm | f/5.6 | f/32 |
 
 **Bokeh and vignetting constants (estimated, tune by eye):**
-- Roundness: `wideOpen 1.0`, `stoppedDown 0.35`, `stopsToStoppedDown 2` for both lenses.
+- Roundness: `wideOpen 1.0`, `stoppedDown 0.35`, `stopsToStoppedDown 2` for all three lenses.
 - `vignetteCornerEv`:
   - 50mm: 0.8 EV.
   - 18-55: 1.0 EV at 18 mm, falling to 0.6 EV at 55 mm.
+  - 24mm: 0.8 EV.
 
 ## 8. Optics model
 
@@ -755,6 +756,8 @@ Each milestone ends in something you can run and check.
 
 - Canon Camera Museum, EF50mm f/1.8 STM: https://global.canon/en/c-museum/product/ef451.html
 - Canon Camera Museum, EF-S18-55mm f/4-5.6 IS STM: https://global.canon/en/c-museum/product/ef499.html
+- Canon product page, EF-S 24mm f/2.8 STM specifications (owner-provided): EF-S mount, 24 mm, f/2.8, 6/5 construction, 7 blades, 0.16 m closest focus, 0.27× max magnification, 125 g, E52 II cap (52 mm filter)
+- The Digital Picture, EF-S 24mm f/2.8 STM review (archived 2014-10-12, cross-checks 0.16 m / 0.27× / 125 g / 52 mm): https://www.the-digital-picture.com/Reviews/Canon-EF-S-24mm-f-2.8-STM-Lens.aspx
 - Lenstip, EF-S 18-55 f/4-5.6 IS STM specifications: https://www.lenstip.com/1445-Canon_EF-S_18-55_mm_f_4-5.6_IS_STM-lens_specifications.html
 - Wikipedia, Canon EF-S 18–55mm lens (angles of view): https://en.wikipedia.org/wiki/Canon_EF-S_18%E2%80%9355mm_lens
 - Canon Asia, EOS 90D specifications: https://asia.canon/en/support/6200636100

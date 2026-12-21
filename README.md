@@ -3,7 +3,7 @@
 Walk through a café courtyard at noon, golden hour, evening or night and see it the way a Canon EOS 90D would: the lens sets the framing, and the aperture and focus set the depth of field and bokeh. Hold still and the image refines from a fast preview to physically correct blur.
 
 - Body: Canon EOS 90D (APS-C)
-- Lenses: EF 50mm f/1.8 STM, EF-S 18-55mm f/4-5.6 IS STM
+- Lenses: EF 50mm f/1.8 STM, EF-S 18-55mm f/4-5.6 IS STM, EF-S 24mm f/2.8 STM
 - Desktop browsers with mouse and keyboard, and phones and tablets by touch; needs WebGL2 with `EXT_color_buffer_float`
 
 See [SPEC.md](SPEC.md) for the optics model, rendering design and known limitations.
